@@ -48,7 +48,7 @@ Abdelrahman Ashour
 
 ## Project Files
 - `Ecommerce_analytics_1.ipynb`: Python notebook for data profiling and data cleaning (available in this repository).
-- Raw data, cleaned data, and documentation (Data Dictionary, cleaning decisions, and data model diagram): [Google Drive Link]
+- Raw data, cleaned data, and documentation (Data Dictionary, cleaning decisions, and data model diagram): [https://drive.google.com/file/d/19ErhUJXYsv73aDqZCX6iPNZb0nbqXvhw/view?usp=sharing]
 
 ## Data Source
 Brazilian E-Commerce Public Dataset by Olist (8 CSV files: orders, order items, payments, reviews, customers, sellers, products, and product category translation).
