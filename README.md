@@ -21,7 +21,7 @@ An end-to-end data analytics project on the Olist Brazilian e-commerce dataset (
 | Asmaa Mohsen Hosni | SQL & Python | Database design, SQL Server schema, keys and relationships, data profiling, and data cleaning using Python (pandas). |
 | Ahmed Mohamed Anany | Power BI & Data Analytics | Data analysis, business measures (DAX), KPI calculations, dashboard development, and data visualization. |
 | Mohamed Ali Mabrouk | Power BI & Data Analytics | Data analysis, business measures (DAX), KPI calculations, dashboard development, and data visualization. |
-| Ahmed Ali Amin | Project Team Member | Project collaboration and support. |
+| Ahmed Ali Amin | Project Team Member |---------------. |
 
 ## Work Plan
 - [x] Set up the shared Google Drive and upload the raw data
