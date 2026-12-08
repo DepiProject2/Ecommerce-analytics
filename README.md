@@ -50,10 +50,12 @@ Abdelrahman Ashour
 - `Ecommerce_analytics_1.ipynb`: Python notebook for data profiling and data cleaning. [https://drive.google.com/file/d/19ErhUJXYsv73aDqZCX6iPNZb0nbqXvhw/view?usp=sharing]
 - `Olist_Final.sql`: SQL script for database creation, star schema implementation, and data modeling. [https://drive.google.com/file/d/1wkO-PyaBGKaVu2tqxTDC9rHMV5OjD_RW/view?usp=sharing]
 - `Olist_Star_Schema_ERD.png`: Entity Relationship Diagram (ERD) illustrating the database star schema and table relationships. [https://drive.google.com/file/d/1PAuB4QgtSsn60w7ToMRHs6pUygS29TWA/view?usp=drive_link]
-- **Power BI Dashboard | View & Download:** [https://drive.google.com/file/d/1YV460Vyw3Z0PpZHiFaTU1mpDpxL1eQaO/view?usp=sharing]
-- **Raw Data & Cleaned Data:** [https://drive.google.com/drive/folders/1UofnYrI4UDEhYGKimuMKb8iCz1cX3dqb?usp=sharing]
-- **Documentation:** Data Dictionary and data cleaning documentation.
-
+- `Power BI Dashboard | View & Download`: Interactive dashboard presenting key business KPIs, sales performance, delivery analysis, and customer satisfaction insights.
+[https://drive.google.com/file/d/1YV460Vyw3Z0PpZHiFaTU1mpDpxL1eQaO/view?usp=sharing]
+ - `Raw Data & Cleaned Data`: Original Olist dataset and cleaned CSV files prepared for analysis, including data preprocessing and quality checks. 
+[https://drive.google.com/drive/folders/1UofnYrI4UDEhYGKimuMKb8iCz1cX3dqb?usp=sharing]
+ - `Documentation`: Data Dictionary and data cleaning documentation.
+[https://drive.google.com/drive/folders/1uF7YrgmfLl13nfnqkJyTowX5bCRk3dju?usp=sharing]
 
 ## Data Source
 Brazilian E-Commerce Public Dataset by Olist (8 CSV files: orders, order items, payments, reviews, customers, sellers, products, and product category translation).
