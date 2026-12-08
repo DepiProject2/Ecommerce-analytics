@@ -1,23 +1,32 @@
 /* =====================================================================
    Olist E-Commerce Analytics - Star Schema (SQL Server)
-   Database : OlistDB
+   Database : Olist_DB  (same database that Olist_Final.sql and Power BI use)
    Design   : 3 fact tables (constellation) + 5 dimensions
-   Source   : cleaned data (Python) based on the 9 Olist CSV files
+   Keys     : dimensions use surrogate keys (IDENTITY); fact tables use
+              composite primary keys (their grain)
+   Source   : 9 Olist CSV files - 8 cleaned in Python (Ecommerce_analytics notebook)
+              + geolocation aggregated to one row per zip prefix in SQL
+
+   !! SAFETY: the DROP block below is commented out. Running it on the live
+      database deletes all fact/dimension data. Uncomment it only to rebuild
+      an EMPTY schema.
    Types    : follow Data_Dictionary_updated.xlsx
    ===================================================================== */
 
-USE OlistDB;
+USE Olist_DB;
 GO
 
-/* ---------- Drop in dependency order (safe re-run) ---------- */
-DROP TABLE IF EXISTS dbo.FactReviews;
-DROP TABLE IF EXISTS dbo.FactPayments;
-DROP TABLE IF EXISTS dbo.FactOrderItems;
-DROP TABLE IF EXISTS dbo.DimGeolocation;
-DROP TABLE IF EXISTS dbo.DimSeller;
-DROP TABLE IF EXISTS dbo.DimProduct;
-DROP TABLE IF EXISTS dbo.DimCustomer;
-DROP TABLE IF EXISTS dbo.DimDate;
+/* ---------- Drop in dependency order (only to rebuild an empty schema) ----------
+   Commented out on purpose: running it on the live database deletes all data.
+-- DROP TABLE IF EXISTS dbo.FactReviews;
+-- DROP TABLE IF EXISTS dbo.FactPayments;
+-- DROP TABLE IF EXISTS dbo.FactOrderItems;
+-- DROP TABLE IF EXISTS dbo.DimGeolocation;
+-- DROP TABLE IF EXISTS dbo.DimSeller;
+-- DROP TABLE IF EXISTS dbo.DimProduct;
+-- DROP TABLE IF EXISTS dbo.DimCustomer;
+-- DROP TABLE IF EXISTS dbo.DimDate;
+-------------------------------------------------------------------------- */
 GO
 
 /* =====================================================================
@@ -157,17 +166,33 @@ CREATE INDEX IX_FactReviews_order            ON dbo.FactReviews(order_id);
 GO
 
 /* =====================================================================
-   EXAMPLE KPI QUERIES (valid orders = status <> 'canceled')
+   EXAMPLE KPI QUERIES
+   Definitions follow the Power BI dashboard: Total Sales and AOV are based on
+   payments of DELIVERED orders (dashboard: 15.42M sales, 96.5K orders, AOV 159.85).
+   Queries below that use price (item revenue) exclude only canceled orders
+   and therefore do not equal the dashboard's Total Sales.
    ===================================================================== */
 
--- Total revenue, orders, AOV
-SELECT SUM(price)                                   AS total_revenue,
-       COUNT(DISTINCT order_id)                     AS total_orders,
-       SUM(price) / COUNT(DISTINCT order_id)        AS avg_order_value
+-- Total sales (delivered payment value), delivered orders, AOV  -> matches the dashboard
+WITH DeliveredOrders AS (
+    SELECT DISTINCT order_id
+    FROM   dbo.FactOrderItems
+    WHERE  order_status = 'delivered'
+)
+SELECT SUM(p.payment_value)                                   AS total_sales,
+       COUNT(DISTINCT d.order_id)                             AS delivered_orders,
+       SUM(p.payment_value) / COUNT(DISTINCT d.order_id)      AS avg_order_value
+FROM   DeliveredOrders d
+LEFT JOIN dbo.FactPayments p ON p.order_id = d.order_id;
+
+-- Item revenue (price only) for non-canceled orders
+SELECT SUM(price)                                   AS item_revenue,
+       COUNT(DISTINCT order_id)                     AS orders,
+       SUM(price) / COUNT(DISTINCT order_id)        AS avg_item_revenue_per_order
 FROM   dbo.FactOrderItems
 WHERE  order_status <> 'canceled';
 
--- Orders and revenue per month
+-- Orders and item revenue per month (non-canceled)
 SELECT d.year_month,
        COUNT(DISTINCT f.order_id) AS orders,
        SUM(f.price)               AS revenue
